@@ -13,6 +13,23 @@ export const metadata: Metadata = {
   title: "Brown Analytics Club",                           // ← Tab title
   description:
     "Democratizing data at Brown University through education, consulting, and research.", // ← Description
+  applicationName: "Brown Analytics Club",
+  openGraph: {
+    siteName: "Brown Analytics Club",
+    title: "Brown Analytics Club",
+    url: "/",
+    type: "website",
+  },
+};
+
+// Tells Google the site's name, so search results say "Brown Analytics Club"
+// instead of the old "Brown Analytics Group".
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Brown Analytics Club",
+  alternateName: ["BAC", "Brown Analytics Group"],
+  url: "https://www.brownanalyticsclub.org/",
 };
 
 export default function RootLayout({
@@ -23,7 +40,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       {/* The body tag inherits global styles from globals.css */}
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
