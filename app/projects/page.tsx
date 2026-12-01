@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -97,6 +98,11 @@ function ProjectList({ label, projects }: { label: string; projects: Project[] }
     </section>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Projects | Brown Analytics Club",
+  alternates: { canonical: "/projects" },
+};
 
 export default function ProjectsPage() {
   return (

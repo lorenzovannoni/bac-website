@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -121,6 +122,11 @@ function MemberCard({ member }: { member: Member }) {
     </div>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Team | Brown Analytics Club",
+  alternates: { canonical: "/team" },
+};
 
 export default function TeamPage() {
   return (
